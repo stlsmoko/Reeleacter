@@ -1,0 +1,22 @@
+{
+  "name": "Reel Reactor Studio",
+  "short_name": "ReelReactor",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait",
+  "description": "Video reaction recording studio with draggable picture-in-picture overlay, background pause and talk, audio ducking, and dual-track composition.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

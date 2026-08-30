@@ -1,0 +1,11 @@
+{
+  "name": "Reel Reactor",
+  "description": "Video reaction recording studio with draggable picture-in-picture overlay, background pause and talk, audio ducking, and dual-track composition.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
