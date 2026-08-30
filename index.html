@@ -923,7 +923,10 @@
       <span>Reel Reactor</span>
     </div>
     <div class="top-actions">
-      <!-- Quick Adjust Audio Button in Header -->
+      <button type="button" class="btn-header-action" id="btnInstallApp" style="background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Install App</span>
+      </button>
       <button type="button" class="btn-header-action hidden" id="btnAudioHeader" title="Adjust Reel & Mic Audio Balance">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
         <span>Audio</span>
@@ -1008,6 +1011,30 @@
 
       <!-- Finished Video Review Player -->
       <video class="review-player hidden" id="reviewVideo" playsinline controls></video>
+    </div>
+  </div>
+
+  <!-- Install App Modal -->
+  <div class="export-modal hidden" id="installModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:999;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;max-width:400px;width:100%;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,0.8);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="margin:0;font-size:18px;color:#fff;">Install Reel Reactor</h3>
+        <button type="button" id="btnCloseInstallModal" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;">&times;</button>
+      </div>
+      <p style="color:var(--text-sec);font-size:14px;line-height:1.5;margin-bottom:20px;">
+        To install this app directly onto your mobile phone as a standalone application:
+      </p>
+      <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:14px;margin-bottom:20px;font-size:13px;color:#fff;line-height:1.6;">
+        1. Tap the <strong>three dots (⋮)</strong> in the top-right corner of Chrome.<br>
+        2. Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.<br>
+        3. Confirm by tapping <strong>Install</strong>.
+      </div>
+      <button type="button" id="btnTriggerNativeInstall" class="btn btn-primary" style="width:100%;padding:12px;font-weight:700;border-radius:10px;background:var(--accent);color:#fff;border:none;cursor:pointer;margin-bottom:10px;">
+        Install App Now
+      </button>
+      <button type="button" id="btnDismissInstall" style="width:100%;padding:10px;background:none;border:none;color:var(--text-sec);cursor:pointer;font-size:13px;">
+        Close
+      </button>
     </div>
   </div>
 
@@ -2077,6 +2104,58 @@
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
+
+  var deferredInstallPrompt = null;
+  var btnInstallApp = document.getElementById("btnInstallApp");
+  var installModal = document.getElementById("installModal");
+  var btnCloseInstallModal = document.getElementById("btnCloseInstallModal");
+  var btnDismissInstall = document.getElementById("btnDismissInstall");
+  var btnTriggerNativeInstall = document.getElementById("btnTriggerNativeInstall");
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+
+  if (btnInstallApp && installModal) {
+    btnInstallApp.addEventListener("click", function () {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(function () {
+          deferredInstallPrompt = null;
+        });
+      } else {
+        installModal.style.display = "flex";
+        installModal.classList.remove("hidden");
+      }
+    });
+  }
+
+  if (btnCloseInstallModal && installModal) {
+    btnCloseInstallModal.addEventListener("click", function () {
+      installModal.style.display = "none";
+      installModal.classList.add("hidden");
+    });
+  }
+  if (btnDismissInstall && installModal) {
+    btnDismissInstall.addEventListener("click", function () {
+      installModal.style.display = "none";
+      installModal.classList.add("hidden");
+    });
+  }
+  if (btnTriggerNativeInstall) {
+    btnTriggerNativeInstall.addEventListener("click", function () {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(function () {
+          deferredInstallPrompt = null;
+          installModal.style.display = "none";
+        });
+      } else {
+        alert("To install, tap the three dots (⋮) in Chrome and select 'Install app' or 'Add to Home screen'.");
+      }
     });
   }
 })();
